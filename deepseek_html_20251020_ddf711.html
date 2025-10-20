@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Жизнь в нищите - Симулятор Выживания{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🎮 ЖИЗНЬ В НИЩЕТЕ</h1>
+            <p class="subtitle">Симулятор выживания в подвале</p>
+        </header>
+        
+        <nav class="navigation">
+            <a href="{{ url_for('index') }}" class="nav-btn">🏠 Главная</a>
+            <a href="{{ url_for('history') }}" class="nav-btn">📜 История</a>
+            <a href="{{ url_for('stats') }}" class="nav-btn">📊 Статистика</a>
+            <a href="{{ url_for('player_stats') }}" class="nav-btn">👥 Игроки</a>
+            <a href="{{ url_for('site_rating') }}" class="nav-btn">🌐 Сайты</a>
+        </nav>
+        
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+        
+        <footer class="footer">
+            <p>⚠️ Внимание: Все персонажи вымышлены, а совпадения случайны ⚠️</p>
+        </footer>
+    </div>
+</body>
+</html>

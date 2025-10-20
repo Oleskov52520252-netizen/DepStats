@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="selection-container">
+    <h2>👥 ВЫБЕРИ НИЩЕГО БРАТАНА</h2>
+    <p class="subtitle">Каждый со своей историей успехов и провалов</p>
+    
+    <div class="players-grid">
+        {% for player in players %}
+        {% set stats = player_stats[player] %}
+        <div class="player-card {{ 'profitable' if stats.total_profit > 0 else 'unprofitable' if stats.total_profit < 0 else 'new' }}">
+            <h3>{{ player }}</h3>
+            <div class="player-stats">
+                <p>🎮 Игр: {{ stats.games_played }}</p>
+                {% if stats.games_played > 0 %}
+                    <p>💰 Прибыль: <span class="{{ 'positive' if stats.total_profit > 0 else 'negative' }}">{{ stats.total_profit }}р</span></p>
+                    <p>📈 Успех: {{ "%.1f"|format(stats.success_rate) }}%</p>
+                {% else %}
+                    <p>🎯 Новичок</p>
+                {% endif %}
+            </div>
+            <a href="{{ url_for('deposit', player=player) }}" class="select-btn">
+                Выбрать этого нищего
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="back-section">
+        <a href="{{ url_for('index') }}" class="back-btn">🔙 Назад</a>
+    </div>
+</div>
+{% endblock %}
